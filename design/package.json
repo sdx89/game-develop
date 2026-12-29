@@ -1,0 +1,1 @@
+{"private":true,"dependencies":{"@astryxdesign/cli":"0.7.31","@astryxdesign/core":"0.7.31","@astryxdesign/theme-neutral":"0.7.31","@lucasmarkes/hairline":"0.5.1","@sparticuz/chromium":"158.0.1","@stylexjs/stylex":"0.19.2","puppeteer":"26.3.0","react":"19.3.1","react-dom":"19.3.1"}}
