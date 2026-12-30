@@ -1,3 +1,9 @@
+# Entry point for Codex
+
+When creating, configuring, repairing or testing this Cloud environment, execute Mode A in WORKFLOW.md. Use bash scripts/cloud-install.sh as the Install script from this checkout. Review the private status.tsv and complete outstanding compatible checks. Configure the environment Start skill from START.md with the absolute toolkit path resolved here. Save tested settings if supported and identify any remaining owner action. Keep sharing private. Do not build a game during setup.
+
+For everyday game work follow START.md and Mode B. Do not run full installation on each task. For questions or review, respect the requested scope.
+
 # GameForge Studio — universal game development instructions
 
 Treat this repository as infrastructure, not as a game. When working on a game, use its own repository and preserve its source, design, assets, and approved behavior. Read its applicable AGENTS.md, and the relevant skill below. Never write game files into this toolkit unless asked.

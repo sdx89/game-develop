@@ -1,12 +1,19 @@
 # GameForge Studio
 Reusable Codex Cloud development environment for original 2D, 3D, web and native games. Not a game repository. Keep each game in its own repository.
 
-## Cloud environment
-1. In Codex Cloud, create a private environment and select this repository (`sdx89/game-develop`).
-2. Set environment variable `GAMEFORGE_HOME` to the actual checkout path (or have the setup agent discover it). Use `bash scripts/setup.sh core` in this repository as the install command. Use the other profiles below as required; `all` is a heavier CPU-compatible setup, not a requirement for every game.
-3. Configure the Start skill using `START.md` and make its three repository skills accessible to the agent. For other game repositories, reference this toolkit's root instructions and relevant skills explicitly in the start skill. Never assume repository-local skills automatically apply across checkout roots.
-4. During setup, check the output of `scripts/doctor.sh`, resolve missing dependencies and run the tests of the selected game. GUI, GPU and Android testing are conditional. Publish the environment privately when ready, then choose it for new tasks.
-5. For new tasks, select the actual game repository or clone it into a separate location if authorized. Do not copy game code into this infrastructure. Republish after toolkit updates when desired.
+## Codex Cloud setup
+
+Select this repository when creating the environment. The entry point is [AGENTS.md](AGENTS.md). The setup agent should follow [WORKFLOW.md](WORKFLOW.md) Mode A. If it asks for a command, use the following from this checkout.
+
+```bash
+bash scripts/cloud-install.sh
+```
+
+The runner attempts all profiles, keeps private logs under the cache and exits nonzero if any check fails. Inspect status.tsv and run only affected profiles for recovery, for example `bash scripts/cloud-install.sh assets mcp`. A targeted run reports only those checks. Recheck the entire configuration before publication. Use `bash scripts/cloud-install.sh core` for a quick development test. Allow trusted package registries and required upstream GitHub source/release hosts in the environment.
+
+Configure the actual Cloud Start skill using [START.md](START.md) with the resolved absolute toolkit root. Test it from another checkout before relying on cross-project behavior. Publish privately once ready. GitHub changes alone cannot publish the environment or guarantee that an unrelated game checkout receives the instructions.
+
+For routine game tasks, use Mode B. Source scripts/activate.sh and run scripts/start.sh with the target directory. No reinstall is needed on every game task. Keep game repositories separate.
 
 ## Profiles
 | Command | Includes |

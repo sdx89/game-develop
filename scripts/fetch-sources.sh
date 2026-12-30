@@ -11,12 +11,12 @@ fetch() {
     fi
   else
     local tmp="$folder.partial.$$"
-    git init -q "$tmp"
-    git -C "$tmp" remote add origin "https://github.com/$repo.git"
+    git init -q "$tmp" || return 1
+    git -C "$tmp" remote add origin "https://github.com/$repo.git" || return 1
     if ! git -C "$tmp" fetch -q --depth=1 origin "$rev" || ! git -C "$tmp" checkout -q --detach FETCH_HEAD; then
       echo "Fetch failed: $repo (partial checkout $tmp)" >&2; return 1
     fi
-    mv "$tmp" "$folder"
+    mv "$tmp" "$folder" || return 1
   fi
   printf '%s %s\n' "$repo" "$(git -C "$folder" rev-parse HEAD)"
 }
@@ -29,6 +29,9 @@ if (( $# )); then
  done
  exit
 fi
-while read -r repo rev; do [[ -z "$repo" ]] || fetch "$repo" "$rev"; done < "$GAMEFORGE_HOME/config/sources.lock"
+failed=0
+while read -r repo rev; do [[ -z "$repo" ]] || fetch "$repo" "$rev" || failed=1; done < "$GAMEFORGE_HOME/config/sources.lock"
 # Older collections are tracked by upstream HEAD until pinned; don't silently update an existing checkout.
 while read -r repo; do [[ -z "$repo" ]] || fetch "$repo" HEAD; done < "$GAMEFORGE_HOME/config/legacy-sources.txt"
+
+exit "$failed"
